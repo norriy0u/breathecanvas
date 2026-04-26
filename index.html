@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🌿 Breathe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Mute Button -->
+  <button id="muteBtn" class="icon-btn" aria-label="Toggle Audio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+    </svg>
+  </button>
+
+  <!-- Dim Overlay for Focus Mode -->
+  <div id="focusOverlay" class="focus-overlay"></div>
+
+  <!-- MAIN LANDING / SESSION VIEW -->
+  <main id="mainView" class="view-container active">
+    
+    <header class="top-header">
+      <h1 class="brand-title">BREATHE</h1>
+      <p id="phaseLabel" class="phase-label">Inhale... 4s / Hold... 7s / Exhale... 8s</p>
+    </header>
+
+    <!-- Breathing Visualizer -->
+    <div class="breathing-container">
+      <div class="ripple ring-1"></div>
+      <div class="ripple ring-2"></div>
+      <div id="breathCircle" class="breath-circle">
+        <svg class="progress-ring" width="260" height="260">
+          <circle id="progressCircle" class="progress-circle" cx="130" cy="130" r="126" fill="transparent" stroke-width="4"/>
+        </svg>
+        <span id="instructionText" class="instruction-text">Ready</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel" id="controlsPanel">
+      <div class="pattern-selector">
+        <button class="pill active" data-pattern="4-7-8" aria-label="Stress Relief">4-7-8</button>
+        <button class="pill" data-pattern="4-4-4-4" aria-label="Box Breathing">Box</button>
+        <button class="pill" data-pattern="5-0-5-0" aria-label="Beginner">5-5</button>
+      </div>
+      <button id="sessionBtn" class="btn-primary">BEGIN SESSION</button>
+    </div>
+  </main>
+
+  <!-- POST-SESSION RESULTS VIEW -->
+  <section id="resultsView" class="results-card hidden">
+    <div class="results-inner">
+      <button id="closeResultsBtn" class="icon-btn close-btn">✕</button>
+      
+      <h2 class="results-title">Session Complete</h2>
+      
+      <!-- HRV Gauge -->
+      <div class="hrv-gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="15" stroke-linecap="round"/>
+          <path id="gaugeFill" class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="15" stroke-linecap="round"/>
+        </svg>
+        <div class="gauge-text">
+          <span id="hrvScore" class="score-val">72</span>
+          <span class="score-lbl">ms HRV</span>
+        </div>
+      </div>
+      <p id="stressMsg" class="stress-msg">Your stress score improved by 14%</p>
+
+      <!-- Sine Wave Canvas Trace -->
+      <div class="trace-container">
+        <span class="trace-label">Your Breath Trace</span>
+        <canvas id="traceCanvas" width="300" height="80"></canvas>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-col">
+          <span class="stat-val" id="statSessions">0</span>
+          <span class="stat-lbl">Sessions</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-val" id="statMinutes">0</span>
+          <span class="stat-lbl">Minutes</span>
+        </div>
+      </div>
+
+      <button id="shareBtn" class="btn-secondary">Share Your Calm</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
